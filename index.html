@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Grano | Pastelería a Pedido & Banquetería Artesanal</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES Y PALETA DE COLORES ARTESANAL
+           ========================================================================== */
+        :root {
+            --bg-cream: #FDF8F2;
+            --bg-cream-alt: #F5ECE1;
+            --espresso-dark: #2C1A12;
+            --espresso-medium: #4A3022;
+            --caramel-gold: #C87D32;
+            --caramel-hover: #B06923;
+            --white-clean: #FFFFFF;
+            --text-muted-warm: #6E584C;
+            --border-warm: #E8DCD0;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1EBE5D;
+            --shadow-soft: 0 10px 30px rgba(44, 26, 18, 0.06);
+            --shadow-hover: 0 16px 38px rgba(44, 26, 18, 0.12);
+        }
+
+        /* ==========================================================================
+           ESTILOS GENERALES Y TIPOGRAFÍA
+           ========================================================================== */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--espresso-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+            color: var(--espresso-dark);
+        }
+
+        .text-caramel {
+            color: var(--caramel-gold) !important;
+        }
+
+        .text-muted-warm {
+            color: var(--text-muted-warm) !important;
+        }
+
+        .bg-cream {
+            background-color: var(--bg-cream) !important;
+        }
+
+        .bg-cream-alt {
+            background-color: var(--bg-cream-alt) !important;
+        }
+
+        /* ==========================================================================
+           BOTONES PERSONALIZADOS
+           ========================================================================== */
+        .btn-caramel {
+            background-color: var(--caramel-gold);
+            color: var(--white-clean);
+            border: none;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.75rem 1.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 125, 50, 0.25);
+        }
+
+        .btn-caramel:hover, .btn-caramel:focus {
+            background-color: var(--caramel-hover);
+            color: var(--white-clean);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(200, 125, 50, 0.35);
+        }
+
+        .btn-outline-espresso {
+            border: 2px solid var(--espresso-dark);
+            color: var(--espresso-dark);
+            background: transparent;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.7rem 1.7rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-espresso:hover {
+            background-color: var(--espresso-dark);
+            color: var(--white-clean);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light-warm {
+            border: 2px solid var(--bg-cream);
+            color: var(--bg-cream);
+            background: rgba(44, 26, 18, 0.35);
+            backdrop-filter: blur(4px);
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.75rem 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light-warm:hover {
+            background-color: var(--bg-cream);
+            color: var(--espresso-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           NAVBAR FIJA RESPONSIVE
+           ========================================================================== */
+        .navbar-custom {
+            background-color: rgba(253, 248, 242, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-warm);
+            padding: 0.9rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            color: var(--espresso-dark) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .nav-link {
+            color: var(--espresso-medium) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.1rem !important;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--caramel-gold) !important;
+        }
+
+        /* ==========================================================================
+           HERO SECTION (PORTADA)
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(105deg, rgba(35, 20, 14, 0.88) 0%, rgba(44, 26, 18, 0.68) 55%, rgba(44, 26, 18, 0.42) 100%),
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+            padding-top: 95px;
+            padding-bottom: 65px;
+            color: var(--white-clean);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(200, 125, 50, 0.25);
+            border: 1px solid rgba(200, 125, 50, 0.65);
+            color: #F8D3A8;
+            padding: 0.42rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            color: var(--white-clean);
+            font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-subtitle {
+            color: #F2E8DF;
+            font-size: clamp(1.05rem, 1.9vw, 1.22rem);
+            line-height: 1.65;
+            max-width: 640px;
+            margin-bottom: 2.25rem;
+        }
+
+        /* ==========================================================================
+           TARJETAS DE PRODUCTOS A PEDIDO (SIN PRECIOS)
+           ========================================================================== */
+        .product-card {
+            background-color: var(--white-clean);
+            border: 1px solid var(--border-warm);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.35s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(200, 125, 50, 0.45);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 235px;
+            overflow: hidden;
+            background-color: var(--bg-cream-alt);
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .product-tag-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: rgba(44, 26, 18, 0.88);
+            backdrop-filter: blur(4px);
+            color: #F8D3A8;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 0.38rem 0.9rem;
+            border-radius: 50px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted-warm);
+            font-size: 0.93rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           SECCIÓN BANQUETERÍA A TU MEDIDA
+           ========================================================================== */
+        .service-card {
+            background-color: var(--white-clean);
+            border: 1px solid var(--border-warm);
+            border-radius: 24px;
+            padding: 2.15rem;
+            height: 100%;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(200, 125, 50, 0.45);
+        }
+
+        .service-icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background-color: var(--bg-cream-alt);
+            color: var(--caramel-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 1.35rem;
+        }
+
+        /* ==========================================================================
+           SECCIÓN CAFÉ DE GRANO Y ATENCIÓN CERCANA (3 PASOS)
+           ========================================================================== */
+        .coffee-feature-box {
+            background: linear-gradient(135deg, var(--espresso-dark) 0%, #3E251A 100%);
+            border-radius: 28px;
+            color: var(--white-clean);
+            padding: 2.75rem;
+            box-shadow: 0 20px 45px rgba(44, 26, 18, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coffee-feature-box::before {
+            content: "";
+            position: absolute;
+            top: -90px;
+            right: -90px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(200, 125, 50, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .step-card {
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 1.4rem;
+            height: 100%;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--caramel-gold);
+            color: var(--white-clean);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.85rem;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           SECCIÓN FORMULARIO DE SOLICITUD / COTIZACIÓN
+           ========================================================================== */
+        .quote-form-card {
+            background-color: var(--white-clean);
+            border: 1px solid var(--border-warm);
+            border-radius: 26px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-control-warm, .form-select-warm {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-warm);
+            border-radius: 12px;
+            padding: 0.72rem 1rem;
+            color: var(--espresso-dark);
+        }
+
+        .form-control-warm:focus, .form-select-warm:focus {
+            background-color: var(--white-clean);
+            border-color: var(--caramel-gold);
+            box-shadow: 0 0 0 0.2rem rgba(200, 125, 50, 0.18);
+        }
+
+        /* ==========================================================================
+           BOTÓN FLOTANTE DE WHATSAPP
+           ========================================================================== */
+        .whatsapp-float-wrapper {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .whatsapp-tooltip-pill {
+            background-color: var(--espresso-dark);
+            color: var(--white-clean);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 0.55rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 22px rgba(44, 26, 18, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--whatsapp-green);
+            color: var(--white-clean);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float-btn:hover, .whatsapp-float-btn:focus {
+            background-color: var(--whatsapp-hover);
+            color: var(--white-clean);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.52);
+        }
+
+        .whatsapp-float-wrapper:hover .whatsapp-tooltip-pill {
+            transform: translateX(-3px);
+            background-color: var(--caramel-gold);
+        }
+
+        /* ==========================================================================
+           FOOTER SOBRIO
+           ========================================================================== */
+        footer {
+            background-color: var(--espresso-dark);
+            color: #E6D8CE;
+            padding-top: 3.75rem;
+            padding-bottom: 2.25rem;
+        }
+
+        footer h5 {
+            color: var(--white-clean);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.15rem;
+        }
+
+        footer a {
+            color: #D4C2B6;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--caramel-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         1. NAVEGACIÓN FIJA (NAVBAR)
+         ========================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-cup-hot-fill text-caramel"></i>
+                <span>Dulce Grano</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="#a-pedido">A Pedido</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#banqueteria">Banquetería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cafe-recepciones">Café & Recepciones</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-caramel btn-sm px-4 py-2" href="#cotizar">Cotizar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+         2. PORTADA (HERO)
+         ========================================================================== -->
+    <header id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="hero-badge">
+                        <i class="bi bi-stars me-1"></i> Pastelería por encargo & Servicio integral de eventos
+                    </span>
+                    <h1 class="hero-title">
+                        Pastelería a pedido y banquetería con alma artesanal
+                    </h1>
+                    <p class="hero-subtitle">
+                        Elaboramos preparaciones frescas por encargo y acompañamos tus reuniones, eventos y celebraciones con café de grano, recibimientos, coffee breaks y cócteles.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#a-pedido" class="btn btn-caramel btn-lg">
+                            Ver selección a pedido
+                        </a>
+                        <a href="#banqueteria" class="btn btn-outline-light-warm btn-lg">
+                            Cotizar banquetería
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         3. SECCIÓN 1: ELABORACIONES A PEDIDO (SELECCIÓN CURADA SIN PRECIOS)
+         ========================================================================== -->
+    <section id="a-pedido" class="py-5 my-3">
+        <div class="container py-2">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <span class="text-uppercase fw-bold text-caramel small">Repostería Artesanal por Encargo</span>
+                <h2 class="display-5 fw-bold mt-1 mb-3">Elaboraciones a pedido</h2>
+                <p class="text-muted-warm">
+                    Preparamos cada pedido bajo reserva para asegurar frescura, sabor y terminación en cada entrega.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Producto 1: Torta manjar durazno -->
+                <div class="col-md-6 col-lg-3">
+                    <article class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                                 alt="Torta manjar durazno artesanal" loading="lazy"
+                                 onerror="this.src='https://placehold.co/600x450/F5ECE1/2C1A12?text=Torta+Manjar+Durazno'">
+                            <span class="product-tag-badge">A pedido</span>
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Torta manjar durazno</h3>
+                            <p class="product-desc">
+                                Clásica, casera y equilibrada, ideal para celebraciones familiares a pedido.
+                            </p>
+                            <button type="button" class="btn btn-outline-espresso w-100 select-request-btn"
+                                    data-type="Pedido por encargo"
+                                    data-detail="Hola, me gustaría encargar una Torta manjar durazno a pedido.">
+                                Solicitar por encargo
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Producto 2: Pie de limón -->
+                <div class="col-md-6 col-lg-3">
+                    <article class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80"
+                                 alt="Pie de limón artesanal con merengue" loading="lazy"
+                                 onerror="this.src='https://placehold.co/600x450/F5ECE1/2C1A12?text=Pie+de+Limon'">
+                            <span class="product-tag-badge">A pedido</span>
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Pie de limón</h3>
+                            <p class="product-desc">
+                                Base crujiente con crema cítrica fresca y merengue suave, preparada por encargo.
+                            </p>
+                            <button type="button" class="btn btn-outline-espresso w-100 select-request-btn"
+                                    data-type="Pedido por encargo"
+                                    data-detail="Hola, me gustaría encargar un Pie de limón artesanal.">
+                                Solicitar por encargo
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Producto 3: Berlines y donas -->
+                <div class="col-md-6 col-lg-3">
+                    <article class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?auto=format&fit=crop&w=800&q=80"
+                                 alt="Berlines y donas artesanales" loading="lazy"
+                                 onerror="this.src='https://placehold.co/600x450/F5ECE1/2C1A12?text=Berlines+y+Donas'">
+                            <span class="product-tag-badge">A pedido</span>
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Berlines y donas</h3>
+                            <p class="product-desc">
+                                Masa esponjosa recién preparada según pedido, con rellenos y coberturas a elección.
+                            </p>
+                            <button type="button" class="btn btn-outline-espresso w-100 select-request-btn"
+                                    data-type="Pedido por encargo"
+                                    data-detail="Hola, quisiera encargar Berlines y donas artesanales.">
+                                Solicitar por encargo
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Producto 4: Crème brûlée de arándanos, merenguitos y repollitos -->
+                <div class="col-md-6 col-lg-3">
+                    <article class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=800&q=80"
+                                 alt="Crème brûlée de arándanos, merenguitos y repollitos" loading="lazy"
+                                 onerror="this.src='https://placehold.co/600x450/F5ECE1/2C1A12?text=Dulce+Fino+Artesanal'">
+                            <span class="product-tag-badge">A pedido</span>
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">Crème brûlée de arándanos, merenguitos y repollitos</h3>
+                            <p class="product-desc">
+                                Clásicos de pastelería y dulce fino para mesas dulces y encargos especiales.
+                            </p>
+                            <button type="button" class="btn btn-outline-espresso w-100 select-request-btn"
+                                    data-type="Pedido por encargo"
+                                    data-detail="Hola, me interesa encargar Crème brûlée de arándanos, merenguitos y repollitos.">
+                                Solicitar por encargo
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. SECCIÓN 2: SERVICIO DE BANQUETERÍA A TU MEDIDA (SIN PRECIOS)
+         ========================================================================== -->
+    <section id="banqueteria" class="py-5 bg-cream-alt">
+        <div class="container py-3">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <span class="text-uppercase fw-bold text-caramel small">Eventos Corporativos & Sociales</span>
+                <h2 class="display-5 fw-bold mt-1 mb-3">Servicio de banquetería a tu medida</h2>
+                <p class="text-muted-warm">
+                    Soluciones completas y puntuales para empresas, jornadas de trabajo, inauguraciones y encuentros sociales.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Servicio A: Coffee break -->
+                <div class="col-lg-4">
+                    <article class="service-card">
+                        <div class="service-icon-circle">
+                            <i class="bi bi-cup-hot-fill"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Coffee break</h3>
+                        <p class="text-muted-warm mb-4 flex-grow-1">
+                            Café de grano recién molido acompañado de dulces seleccionados, muffins, galletas y opciones de pastelería.
+                        </p>
+                        <button type="button" class="btn btn-caramel w-100 select-request-btn"
+                                data-type="Coffee break"
+                                data-detail="Hola, quisiera cotizar un servicio de Coffee break.">
+                            Cotizar este servicio
+                        </button>
+                    </article>
+                </div>
+
+                <!-- Servicio B: Recibimientos -->
+                <div class="col-lg-4">
+                    <article class="service-card">
+                        <div class="service-icon-circle">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Recibimientos</h3>
+                        <p class="text-muted-warm mb-4 flex-grow-1">
+                            Bienvenida cálida para invitados, clientes o asistentes con café de grano, infusiones y bocados dulces o salados.
+                        </p>
+                        <button type="button" class="btn btn-caramel w-100 select-request-btn"
+                                data-type="Recibimiento"
+                                data-detail="Hola, quisiera cotizar un servicio de Recibimiento para invitados.">
+                            Cotizar este servicio
+                        </button>
+                    </article>
+                </div>
+
+                <!-- Servicio C: Preparación de cócteles -->
+                <div class="col-lg-4">
+                    <article class="service-card">
+                        <div class="service-icon-circle">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Preparación de cócteles</h3>
+                        <p class="text-muted-warm mb-4 flex-grow-1">
+                            Montaje y servicio de cócteles y aperitivos pensados para acompañar celebraciones, cierres de año o eventos privados.
+                        </p>
+                        <button type="button" class="btn btn-caramel w-100 select-request-btn"
+                                data-type="Cócteles y banquetería"
+                                data-detail="Hola, quisiera cotizar el servicio de Preparación de cócteles y aperitivos.">
+                            Cotizar este servicio
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. SECCIÓN 3: CAFÉ DE GRANO Y ATENCIÓN CERCANA
+         ========================================================================== -->
+    <section id="cafe-recepciones" class="py-5">
+        <div class="container py-2">
+            <div class="coffee-feature-box">
+                <div class="row align-items-center g-4 mb-4">
+                    <div class="col-lg-7">
+                        <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: var(--caramel-gold); color: white;">
+                            <i class="bi bi-cup-hot me-1"></i> Aroma y Hospitalidad
+                        </span>
+                        <h2 class="text-white display-6 fw-bold mb-3">
+                            Café de grano y atención cercana
+                        </h2>
+                        <p class="text-light opacity-85 mb-0" style="line-height: 1.7;">
+                            El café de grano recién molido es parte central de nuestra propuesta tanto para acompañar nuestros dulces como para dar inicio a una jornada de trabajo o un recibimiento. Coordinamos cada encargo y cada servicio de banquetería de forma personalizada según cantidad de personas, horario y tipo de evento.
+                        </p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                             alt="Café de grano recién preparado"
+                             class="img-fluid rounded-4 shadow"
+                             style="max-height: 240px; width: 100%; object-fit: cover;"
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <!-- 3 Pasos Claros -->
+                <div class="row g-3 pt-2">
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <span class="step-number">1</span>
+                            <h3 class="h5 text-white fw-bold mb-2">Elige tus preparaciones o servicio</h3>
+                            <p class="small text-light opacity-75 mb-0">
+                                Selecciona nuestras elaboraciones de pastelería a pedido o define el tipo de coffee break, recibimiento o cóctel que necesitas.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <span class="step-number">2</span>
+                            <h3 class="h5 text-white fw-bold mb-2">Coordinamos fecha y cantidad de personas</h3>
+                            <p class="small text-light opacity-75 mb-0">
+                                Revisamos juntos el horario, número de invitados y preferencias especiales para preparar una propuesta a tu medida.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <span class="step-number">3</span>
+                            <h3 class="h5 text-white fw-bold mb-2">Entregamos o montamos puntualmente</h3>
+                            <p class="small text-light opacity-75 mb-0">
+                                Llegamos a tiempo con todo fresco, café de grano recién preparado y una presentación cuidada para tus invitados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. SECCIÓN 4: SOLICITUD DE PEDIDO O COTIZACIÓN DE BANQUETERÍA
+         ========================================================================== -->
+    <section id="cotizar" class="py-5 bg-cream-alt">
+        <div class="container py-2">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="quote-form-card">
+                        <div class="text-center mb-4">
+                            <span class="text-uppercase fw-bold text-caramel small">Atención Personalizada</span>
+                            <h2 class="display-6 fw-bold mt-1 mb-2">Cuéntanos qué necesitas</h2>
+                            <p class="text-muted-warm mx-auto" style="max-width: 580px;">
+                                Escríbenos para encargar productos a pedido o cotizar un coffee break, recibimiento o servicio de cócteles.
+                            </p>
+                        </div>
+
+                        <form id="contact-quote-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="req-name" class="form-label small fw-bold">Nombre *</label>
+                                    <input type="text" id="req-name" class="form-control form-control-warm" placeholder="Tu nombre o empresa" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="req-contact" class="form-label small fw-bold">Teléfono o correo *</label>
+                                    <input type="text" id="req-contact" class="form-control form-control-warm" placeholder="+56 9 1234 5678 o correo@ejemplo.cl" required>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="req-type" class="form-label small fw-bold">Tipo de solicitud *</label>
+                                    <select id="req-type" class="form-select form-select-warm" required>
+                                        <option value="Pedido por encargo">Pedido por encargo</option>
+                                        <option value="Coffee break">Coffee break</option>
+                                        <option value="Recibimiento">Recibimiento</option>
+                                        <option value="Cócteles y banquetería">Cócteles y banquetería</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="req-date" class="form-label small fw-bold">Fecha estimada *</label>
+                                    <input type="date" id="req-date" class="form-control form-control-warm" required>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="req-guests" class="form-label small fw-bold">Cantidad de personas <span class="fw-normal text-muted-warm">(opcional)</span></label>
+                                    <input type="number" id="req-guests" class="form-control form-control-warm" min="1" max="1000" placeholder="Ej: 20 personas">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="req-message" class="form-label small fw-bold">Mensaje o detalle *</label>
+                                    <textarea id="req-message" rows="3" class="form-control form-control-warm" placeholder="Cuéntanos qué preparaciones a pedido te interesan o los detalles de tu coffee break, recibimiento o cóctel..." required></textarea>
+                                </div>
+
+                                <div class="col-12 pt-2 d-flex flex-column flex-sm-row gap-3">
+                                    <button type="submit" class="btn btn-caramel flex-grow-1 py-3">
+                                        Solicitar cotización
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Confirmación elegante al enviar el formulario -->
+                        <div id="form-confirmation-box" class="alert rounded-4 mt-4 d-none border-0 shadow-sm" style="background-color: var(--bg-cream); border-left: 5px solid var(--caramel-gold) !important;">
+                            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                                <div>
+                                    <h5 class="fw-bold mb-1 text-espresso-dark">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>¡Hemos recibido tu solicitud!
+                                    </h5>
+                                    <p class="small text-muted-warm mb-0" id="form-confirmation-summary"></p>
+                                </div>
+                                <a id="confirm-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success rounded-pill px-4 fw-semibold text-nowrap">
+                                    <i class="bi bi-whatsapp me-2"></i>Abrir en WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. FOOTER SOBRIO
+         ========================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-cup-hot-fill text-caramel fs-4"></i>
+                        <span class="font-serif fs-4 fw-bold text-white">Dulce Grano</span>
+                    </div>
+                    <p class="small opacity-75 mb-0" style="max-width: 400px;">
+                        Pastelería artesanal elaborada por encargo, café de grano recién molido y servicio integral de banquetería, coffee breaks y recibimientos.
+                    </p>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <h5>Horarios de Coordinación</h5>
+                    <ul class="list-unstyled small opacity-85 mb-0">
+                        <li class="mb-1">Lunes a Viernes: 09:00 a 19:30 hrs</li>
+                        <li class="mb-1">Sábados: 10:00 a 18:00 hrs</li>
+                        <li>Entregas y eventos programados con reserva previa</li>
+                    </ul>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <h5>Contacto Directo</h5>
+                    <ul class="list-unstyled small opacity-85 mb-0">
+                        <li class="mb-2"><i class="bi bi-telephone-fill text-caramel me-2"></i>+56 9 0000 0000</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill text-caramel me-2"></i>contacto@dulcegrano.cl</li>
+                        <li>
+                            <a href="#cotizar" class="fw-semibold text-caramel">
+                                <i class="bi bi-arrow-right-circle me-1"></i>Ir al formulario de solicitud
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+                <p class="mb-1 mb-sm-0">&copy; 2026 Dulce Grano. Todos los derechos reservados.</p>
+                <p class="mb-0">Pastelería a pedido & Banquetería artesanal.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         8. BOTÓN FLOTANTE DE WHATSAPP (ESQUINA INFERIOR DERECHA)
+         ========================================================================== -->
+    <div class="whatsapp-float-wrapper">
+        
+        <a href="https://wa.me/56900000000?text=Hola%20Dulce%20Grano%2C%20me%20gustar%C3%ADa%20consultar%20por%20un%20pedido%20artesanal%20o%20servicio%20de%20banqueter%C3%ADa."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="whatsapp-float-btn"
+           aria-label="Escríbenos por WhatsApp para consultar por pedidos o banquetería">
+            <!-- Icono oficial SVG de WhatsApp -->
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.564-1.722a12.74 12.74 0 0 0 6.34 1.694h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.412h-.004a10.58 10.58 0 0 1-5.394-1.478l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.562 10.562 0 0 1-1.622-5.646c0-5.854 4.764-10.618 10.622-10.618 2.836 0 5.502 1.106 7.506 3.112a10.548 10.548 0 0 1 3.108 7.51c0 5.856-4.764 10.628-10.62 10.628zm5.826-7.958c-.32-.16-1.89-.932-2.182-1.038-.294-.106-.506-.16-.72.16-.212.32-.824 1.038-1.01 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.142.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.558.08-.85.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.134-.292-.214-.612-.374z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lógica de Interacción y Preselección en Formulario -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const WHATSAPP_PHONE = '56900000000';
+            const form = document.getElementById('contact-quote-form');
+            const typeSelect = document.getElementById('req-type');
+            const messageInput = document.getElementById('req-message');
+            const nameInput = document.getElementById('req-name');
+            const confirmationBox = document.getElementById('form-confirmation-box');
+            const confirmationSummary = document.getElementById('form-confirmation-summary');
+            const confirmWhatsappLink = document.getElementById('confirm-whatsapp-link');
+
+            // 1. Botones de productos "A pedido" y servicios de "Banquetería"
+            // Desplazan al formulario y preseleccionan el tipo de solicitud y mensaje
+            document.querySelectorAll('.select-request-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const selectedType = this.dataset.type;
+                    const prefilledDetail = this.dataset.detail;
+
+                    if (selectedType) {
+                        typeSelect.value = selectedType;
+                    }
+                    if (prefilledDetail) {
+                        messageInput.value = prefilledDetail;
+                    }
+
+                    const targetSection = document.getElementById('cotizar');
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    setTimeout(() => {
+                        nameInput.focus();
+                    }, 550);
+                });
+            });
+
+            // 2. Envío del formulario de solicitud / cotización
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const name = nameInput.value.trim();
+                const contact = document.getElementById('req-contact').value.trim();
+                const type = typeSelect.value;
+                const date = document.getElementById('req-date').value;
+                const guests = document.getElementById('req-guests').value.trim();
+                const detail = messageInput.value.trim();
+
+                // Validación básica con retroalimentación visual de Bootstrap
+                if (!name || !contact || !date || !detail) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                form.classList.remove('was-validated');
+
+                // Preparar resumen en pantalla
+                const guestsText = guests ? ` para ${guests} personas` : '';
+                confirmationSummary.textContent = `Gracias ${name}. Registramos tu solicitud de "${type}"${guestsText} para el ${date}. Te responderemos pronto a ${contact}.`;
+
+                // Preparar enlace prellenado para WhatsApp
+                const whatsappMsg =
+                    `Hola *Dulce Grano*, envíe una solicitud desde la web:\n` +
+                    `• *Nombre:* ${name}\n` +
+                    `• *Contacto:* ${contact}\n` +
+                    `• *Solicitud:* ${type}\n` +
+                    `• *Fecha estimada:* ${date}\n` +
+                    (guests ? `• *Cantidad de personas:* ${guests}\n` : '') +
+                    `• *Detalle:* ${detail}`;
+
+                confirmWhatsappLink.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(whatsappMsg)}`;
+
+                // Mostrar caja de confirmación
+                confirmationBox.classList.remove('d-none');
+                confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>
